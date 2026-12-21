@@ -10,7 +10,7 @@ little-endian bytes (like Triton's client library), so the library depends only
 on the wire protocol and standard transport libraries — never on any inference
 backend. Converting bytes to an application's typed tensors is the job of an
 adapter layer in the consumer (e.g. `KserveEngine` in
-[neuriplo-infer](https://github.com/olibartfast/neuriplo-infer)).
+[neuriplo-infer](https://github.com/neuriplo/neuriplo-infer)).
 
 ## Features
 
@@ -74,7 +74,7 @@ fail fast with a clear error).
 ```cmake
 include(FetchContent)
 FetchContent_Declare(neuriplo-kserve-client
-    GIT_REPOSITORY https://github.com/olibartfast/neuriplo-kserve-client.git
+    GIT_REPOSITORY https://github.com/neuriplo/neuriplo-kserve-client.git
     GIT_TAG        v0.2.0)
 FetchContent_MakeAvailable(neuriplo-kserve-client)
 target_link_libraries(your_target PRIVATE neuriplo::kserve-client)
