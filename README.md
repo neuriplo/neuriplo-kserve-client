@@ -12,6 +12,13 @@ backend. Converting bytes to an application's typed tensors is the job of an
 adapter layer in the consumer (e.g. `KserveEngine` in
 [neuriplo-infer](https://github.com/neuriplo/neuriplo-infer)).
 
+> **Always use a tagged release.** Do not depend on or build from branch tips
+> (`main`, `master`, `develop`, or feature branches); check out a release tag
+> from the [releases](https://github.com/neuriplo/neuriplo-kserve-client/releases)
+> page or pin that tag in `FetchContent` or `versions.env`. Branch tips are
+> development snapshots and are not guaranteed to be compatible across
+> repositories.
+
 ## Features
 
 - **HTTP** transport (hand-rolled socket client) and optional **gRPC** transport
@@ -75,7 +82,7 @@ fail fast with a clear error).
 include(FetchContent)
 FetchContent_Declare(neuriplo-kserve-client
     GIT_REPOSITORY https://github.com/neuriplo/neuriplo-kserve-client.git
-    GIT_TAG        v0.2.0)
+    GIT_TAG        v0.4.0)  # always pin a release tag, never a branch
 FetchContent_MakeAvailable(neuriplo-kserve-client)
 target_link_libraries(your_target PRIVATE neuriplo::kserve-client)
 ```
